@@ -12,6 +12,7 @@ func LoadBanner(filename string) (map[rune][]string, error) {
 		return nil, fmt.Errorf("failed to read %s: %w", filename, err)
 	}
 
+	//Handles different operating system line endings
 	normalizedContent := strings.ReplaceAll(string(content), "\r\n", "\n")
 	normalizedContent = strings.ReplaceAll(normalizedContent, "\r", "\n")
 
