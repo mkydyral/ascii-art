@@ -32,7 +32,6 @@ go version
 go run . "Hello World" [banner_name]
 ```
 
-```
 ## Project Structure
 
 ```
