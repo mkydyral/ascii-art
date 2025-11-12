@@ -1,16 +1,14 @@
 package main
 
 import (
+	"ascii-art/helpers"
 	"fmt"
 	"os"
 	"path/filepath"
-
-	"ascii-art/helpers"
 )
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Println("Usage: go run . <string> [banner]")
 		return
 	}
 
@@ -24,7 +22,7 @@ func main() {
 	bannerPath := filepath.Join("banners", bannerName+".txt")
 
 	if _, err := os.Stat(bannerPath); os.IsNotExist(err) {
-		fmt.Printf("Error: Banner file '%s' not found\n", bannerPath)
+		fmt.Println("Available banners: standard, shadow, thinkertoy")
 		return
 	}
 
@@ -34,6 +32,12 @@ func main() {
 		return
 	}
 
+	// In main.go, after loading banner:
 	processedInput := helpers.ProcessInput(input)
-	helpers.PrintAsciiArt(processedInput, banner)
+	expandedInput := helpers.ExpandTabs(processedInput, 4)
+
+	// Use pixel-based wrapping that works for all banners
+	wrappedInput := helpers.WrapByPixelWidth(expandedInput, banner)
+
+	helpers.PrintAsciiArt(wrappedInput, banner)
 }
