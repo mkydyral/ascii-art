@@ -10,11 +10,6 @@ func PrintAsciiArt(input string, banner map[rune][]string) {
 		return
 	}
 
-	if strings.Trim(input, "\n") == "" {
-		fmt.Print(input[1:])
-		return
-	}
-
 	lines := strings.Split(input, "\n")
 
 	for lineIndex, line := range lines {
@@ -26,17 +21,19 @@ func PrintAsciiArt(input string, banner map[rune][]string) {
 		for height := 0; height < 8; height++ {
 			for _, char := range line {
 				artLines, exists := banner[char]
-
 				if !exists {
+					if spaceArt, exists := banner[' ']; exists {
+						fmt.Print(spaceArt[height])
+					}
 					continue
 				}
-
 				fmt.Print(artLines[height])
 			}
-
 			fmt.Println()
 		}
 
-		_ = lineIndex
+		if lineIndex < len(lines)-1 {
+			fmt.Println()
+		}
 	}
 }
